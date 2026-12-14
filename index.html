@@ -74,7 +74,11 @@ button{cursor:pointer}
 .ghost{background:var(--surface);border:1px solid var(--line-2);border-radius:4px;padding:6px 12px;font:500 13px var(--f-mono)}
 .ghost:hover{border-color:var(--fg)}
 
-.play-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.play-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;grid-template-areas:'table side' 'extras side';gap:14px 20px;align-items:start}
+.table-col{grid-area:table}
+.side{grid-area:side}
+/* table options and hand history sit under the action bar on wide screens, beside each other */
+.extras{grid-area:extras;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;min-width:0}
 .table-col{min-width:0;display:flex;flex-direction:column;gap:14px}
 .arena{position:relative;width:min(100%, calc(66vh * 1.72));aspect-ratio:1.72;margin-inline:auto;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:center}
@@ -134,6 +138,8 @@ button{cursor:pointer}
 .info .hand{font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.15}
 .info .meta{color:var(--muted);font:12.5px/1.6 var(--f-mono);margin-top:4px;font-variant-numeric:tabular-nums}
 .info .meta b{color:var(--fg);font-weight:600}
+.info .meta .po-ok{color:var(--fg);font-weight:600}
+.info .meta .po-short{color:var(--suit-text);font-weight:600}
 .linkbtn{background:none;border:0;padding:0;color:var(--fg);font:12.5px var(--f-mono);text-decoration:underline;text-underline-offset:3px;margin-top:6px}
 .controls{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0}
 .status{font:12.5px var(--f-mono);color:var(--muted);text-align:right;min-height:19px}
@@ -173,7 +179,8 @@ input[type=range]{accent-color:var(--fg);width:150px}
 .standings td+td{padding-left:14px}
 .standings td:nth-child(n+2){text-align:right;font:12px var(--f-mono)}
 .standings .style{display:block;font:11px var(--f-mono);color:var(--muted)}
-.standings .reads{display:block;margin-top:2px;font:10.5px var(--f-mono);color:var(--fg-2);white-space:nowrap}
+.standings .reads{display:block;margin-top:2px;font:10.5px var(--f-mono);color:var(--fg-2)}
+.standings .reads span{white-space:nowrap}
 .opts{display:flex;flex-direction:column;gap:9px}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
 .opt select{background:var(--bg);border:1px solid var(--line-2);border-radius:3px;padding:3px 6px;font:12.5px var(--f-mono)}
@@ -200,7 +207,7 @@ input[type=range]{accent-color:var(--fg);width:150px}
 .lineup legend{padding:0;margin-bottom:8px;font-size:14px}
 .lineup legend span{color:var(--muted);font:12px var(--f-mono);margin-left:4px}
 .form .lineup label{justify-content:flex-start;gap:10px;font-size:13.5px;cursor:pointer}
-.lineup .tg{margin-left:auto;color:var(--muted);font:12px var(--f-mono);text-align:right}
+.lineup .tg{margin-left:auto;color:var(--muted);font:12px var(--f-mono);text-align:right;white-space:nowrap}
 .dialog .row{margin-top:18px}
 .primary{padding:8px 16px;border-radius:4px;border:1px solid var(--inv-bg);background:var(--inv-bg);color:var(--inv-fg);font-weight:600}
 .primary:hover{opacity:.88}
@@ -254,9 +261,45 @@ input[type=range]{accent-color:var(--fg);width:150px}
 .cats td:first-child{font-family:var(--f-body)}
 .cats td.z{color:var(--line-2)}
 .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.rec-h{margin:16px 0 10px}
+.rec-reset{padding:3px 9px;font-size:11.5px}
+.rec-reset.armed{border-color:var(--suit-text);color:var(--suit-text)}
+.lineup .nm{display:flex;flex-direction:column;min-width:0}
+.lineup .nm small{color:var(--muted);font-size:12px;line-height:1.35}
+.form .lineup label{align-items:flex-start}
+.form .lineup label input{margin-top:3px}
+.skill-hint{margin:-4px 0 0;color:var(--muted);font-size:12px;text-align:right}
+.dialog{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
+/* Kelly bet sizing panel in the odds lab */
+.kelly{margin-top:18px}
+.kelly-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
+.kfields{display:flex;gap:10px 20px;flex-wrap:wrap;margin-bottom:10px}
+.kf{display:flex;flex-direction:column;gap:4px;font:10.5px var(--f-mono);text-transform:uppercase;color:var(--muted)}
+.kin{display:flex;align-items:center;gap:6px;font:13px var(--f-mono);color:var(--fg-2);text-transform:none}
+.kelly-out{margin:16px 0 12px}
+.kelly-out .big{font:600 28px/1.1 var(--f-mono);font-variant-numeric:tabular-nums}
+.kelly-out .big small{font:12px var(--f-mono);color:var(--muted);margin-left:8px}
+.kelly-out p{margin:6px 0 0;font-size:13px;color:var(--fg-2);max-width:60ch}
+.kelly-out b{font-family:var(--f-mono);font-weight:600;color:var(--fg)}
+.ksw{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:7px}
+.kelly-charts{display:flex;flex-direction:column;gap:16px;min-width:0}
+.kfig{margin:0}
+.kfig figcaption{font:10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.kfig svg{display:block;width:100%;height:auto}
+.kfig .ax{stroke:var(--line-2);stroke-width:1}
+.kfig .gl{stroke:var(--line);stroke-width:1}
+.kfig .tx{font:10px var(--f-mono);fill:var(--muted)}
+.klegend{display:flex;gap:6px 16px;flex-wrap:wrap;font:11px var(--f-mono);color:var(--fg-2);margin-top:6px}
+@media (max-width:1040px){.kelly-grid{grid-template-columns:minmax(0,1fr)}}
+/* side by side, the hand history takes the height of the table options panel and scrolls inside it */
+@media (min-width:1041px){
+  .extras{align-items:stretch}
+  .extras .panel{display:flex;flex-direction:column}
+  .extras .log{flex:1 1 auto;height:0;min-height:120px;max-height:none}
+}
 
 @media (max-width:1040px){
-  .play-grid{grid-template-columns:minmax(0,1fr)}
+  .play-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'table' 'side' 'extras'}
   .side{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
   .lab-grid{grid-template-columns:minmax(0,1fr)}
 }
@@ -354,19 +397,29 @@ input[type=range]{accent-color:var(--fg);width:150px}
 
         <aside class="side">
           <div class="panel">
-            <h2>Your session</h2>
+            <h2>This game</h2>
             <div class="stats">
               <div class="stat"><div class="k">Hands dealt</div><div class="v" id="st-hands">0</div></div>
               <div class="stat"><div class="k">Pots you won</div><div class="v" id="st-won">0</div></div>
               <div class="stat"><div class="k">Net chips</div><div class="v" id="st-net">0</div></div>
               <div class="stat"><div class="k">Biggest pot won</div><div class="v" id="st-big">0</div></div>
             </div>
+            <div class="block-h rec-h"><h2>All time</h2><button class="ghost rec-reset" id="rec-reset" type="button">Reset</button></div>
+            <div class="stats">
+              <div class="stat"><div class="k">Hands played</div><div class="v" id="rec-hands">0</div></div>
+              <div class="stat"><div class="k">Pots you won</div><div class="v" id="rec-won">0</div></div>
+              <div class="stat"><div class="k">Net chips</div><div class="v" id="rec-net">0</div></div>
+              <div class="stat"><div class="k">Win rate</div><div class="v" id="rec-rate">–</div></div>
+            </div>
+            <p class="note">Every hand you play yourself, across games, saved in this browser. Hands the bot plays for you are left out. Win rate is big blinds won per 100 hands.</p>
           </div>
           <div class="panel">
             <h2>Standings</h2>
             <table class="standings"><tbody id="standings"></tbody></table>
-            <p class="note"><b>VPIP</b> how often a player puts money in before the flop · <b>PFR</b> how often they raise before the flop · <b>AGG</b> share of bets and raises after the flop</p>
+            <p class="note"><b>VPIP</b> how often a player puts money in before the flop · <b>PFR</b> how often they raise before the flop · <b>AGG</b> share of bets and raises after the flop · <b>FTB</b> how often they fold to a bet after the flop. On Hard the bots use these reads.</p>
           </div>
+        </aside>
+        <div class="extras">
           <div class="panel">
             <h2>Table options</h2>
             <div class="opts">
@@ -383,7 +436,7 @@ input[type=range]{accent-color:var(--fg);width:150px}
             <h2>Hand history</h2>
             <div class="log" id="log" aria-live="polite"></div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -418,13 +471,39 @@ input[type=range]{accent-color:var(--fg);width:150px}
           </div>
         </div>
       </div>
+      <div class="panel kelly" id="kelly">
+        <div class="block-h"><h2>Kelly bet sizing</h2><span class="hint">How much of a bankroll to risk on a bet with an edge</span></div>
+        <div class="kelly-grid">
+          <div>
+            <div class="kfields">
+              <label class="kf" for="k-p">Chance to win<span class="kin"><input type="number" class="amt" id="k-p" min="0" max="99.9" step="0.1" value="60" inputmode="decimal">%</span></label>
+              <label class="kf" for="k-b">Pays, per 1 staked<span class="kin"><input type="number" class="amt" id="k-b" min="0.01" step="0.1" value="1" inputmode="decimal">to 1</span></label>
+            </div>
+            <div class="tools"><button class="small" id="k-use" type="button">Use Hand 1's equity</button><button class="small" id="k-rerun" type="button">New sample paths</button></div>
+            <div class="kelly-out" id="k-out" aria-live="polite"></div>
+            <div class="tblwrap"><table class="cats" id="k-tbl"></table></div>
+          </div>
+          <div class="kelly-charts">
+            <figure class="kfig">
+              <figcaption>Average growth per bet, by share of the bankroll bet</figcaption>
+              <svg id="k-curve" viewBox="0 0 480 200" role="img" aria-label="Growth per bet by bet size"></svg>
+            </figure>
+            <figure class="kfig" id="k-paths-fig">
+              <figcaption id="k-paths-cap">Simulated bankrolls</figcaption>
+              <svg id="k-paths" viewBox="0 0 480 220" role="img" aria-label="Simulated bankrolls at each bet size"></svg>
+              <div class="klegend" id="k-legend"></div>
+            </figure>
+          </div>
+        </div>
+        <p class="note">Kelly assumes independent bets with a known chance and fixed odds. A poker hand has neither: equity against random hands overstates your chances against players who bet, and more betting follows on later streets. So read this as bankroll sizing across many bets, not as a bet size inside one hand. For a call, the odds are the pot divided by the call: calling 50 to win a pot of 150 pays 3 to 1.</p>
+      </div>
     </section>
   </main>
   <footer class="foot">
     <p><b>Play money only.</b> No real-money gambling, no purchases and no prizes. Chips have no cash value. 18+.</p>
     <details id="privacy">
       <summary>Privacy</summary>
-      <p>This site uses no cookies, analytics, ads or tracking, and the page makes no requests to other servers. Your table options are saved only in your own browser's local storage, so they are still set on your next visit. Clear this site's data in your browser to remove them. Nothing you do in the game leaves your device. Like any website, the hosting provider may record technical information such as IP addresses in its server logs to run and secure the service.</p>
+      <p>This game uses no analytics, ads or tracking, and the page makes no requests to other servers. Your theme, table options and all-time results (hands played, pots won, chips won or lost) are saved only in your own browser's local storage, so they are still there on your next visit. The Reset button clears the results; clearing this site's data in your browser removes all of it. Nothing you do in the game leaves your device. The site is hosted on Cloudflare, which processes technical information such as IP addresses to run and secure the service, and may set a strictly necessary security cookie if it needs to check that a visitor is not a bot.</p>
     </details>
   </footer>
 </div>
@@ -444,6 +523,7 @@ input[type=range]{accent-color:var(--fg);width:150px}
       <label for="set-diff">Bot skill
         <select id="set-diff"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
       </label>
+      <p class="skill-hint" id="set-diff-hint"></p>
       <label for="set-rebuy">Busted bots buy back in <input type="checkbox" id="set-rebuy"></label>
     </div>
     <div class="row">
@@ -602,6 +682,11 @@ const DEFAULTS = { opponents: 5, stack: 1000, blinds: '10/20', difficulty: 'norm
 const S = { ...DEFAULTS };
 try { const raw = localStorage.getItem('brh-settings'); if (raw) Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function saveS() { try { localStorage.setItem('brh-settings', JSON.stringify(S)); } catch (e) {} }
+// all-time record of the hands you play yourself, kept across games and visits
+const REC0 = { hands: 0, won: 0, net: 0, bb: 0 };
+const REC = { ...REC0 };
+try { const raw = localStorage.getItem('brh-record'); if (raw) Object.assign(REC, JSON.parse(raw)); } catch (e) {}
+function saveRec() { try { localStorage.setItem('brh-record', JSON.stringify(REC)); } catch (e) {} }
 const SPEED = {
   slow:   { bot: 1300, street: 900, deal: 600, pause: 3600 },
   normal: { bot: 750,  street: 600, deal: 380, pause: 2600 },
@@ -611,11 +696,11 @@ const SPEED = {
 const DIFF = { easy: { iters: 220, noise: .16 }, normal: { iters: 500, noise: .08 }, hard: { iters: 1200, noise: .03 } };
 const BOTS = [
   // vpip / pfr: share of hands a style plays / raises before the flop at a full six-handed table
-  { name: 'Rook', tag: 'Tight-aggressive', tight: .75, aggr: .7,  bluff: .08, vpip: .22, pfr: .18 },
-  { name: 'Vex',  tag: 'Loose-aggressive', tight: .25, aggr: .85, bluff: .2,  vpip: .42, pfr: .32 },
-  { name: 'Dot',  tag: 'Calling station',  tight: .15, aggr: .12, bluff: .03, vpip: .64, pfr: .05 },
-  { name: 'Pell', tag: 'Rock',             tight: .92, aggr: .3,  bluff: .02, vpip: .17, pfr: .11 },
-  { name: 'Juno', tag: 'Balanced',         tight: .55, aggr: .5,  bluff: .1,  vpip: .27, pfr: .18 },
+  { name: 'Rook', tag: 'Tight-aggressive', tight: .75, aggr: .7,  bluff: .08, vpip: .22, pfr: .18, about: 'Few hands, raised hard. Folds when beaten.' },
+  { name: 'Vex',  tag: 'Loose-aggressive', tight: .25, aggr: .85, bluff: .2,  vpip: .42, pfr: .32, about: 'Many hands, bets often, bluffs the most.' },
+  { name: 'Dot',  tag: 'Calling station',  tight: .15, aggr: .12, bluff: .03, vpip: .64, pfr: .05, about: 'Calls almost anything. Don\'t bluff it.' },
+  { name: 'Pell', tag: 'Rock',             tight: .92, aggr: .3,  bluff: .02, vpip: .17, pfr: .11, about: 'Only strong hands. When it bets, believe it.' },
+  { name: 'Juno', tag: 'Balanced',         tight: .55, aggr: .5,  bluff: .1,  vpip: .27, pfr: .18, about: 'Middle of the road on everything.' },
 ];
 // The 169 starting hands, strongest first, ranked by heads-up all-in equity against a random hand.
 const PRE_ORDER = 'AA KK QQ JJ TT 99 88 AKs AQs 77 AKo ATs AJs AQo AJo 66 KQs A9s KJs ATo KTs A8s KQo A7s A9o KJo QJs 55 K9s QTs A8o KTo A5s A6s A4s A7o QJo K8s K7s A3s A5o JTs K9o Q9s A2s A6o 44 QTo A4o K6s Q8s A3o K5s J9s K7o K8o A2o Q9o K4s JTo 33 Q7s K6o T9s K3s J8s Q6s K2s Q8o K5o J9o Q5s T8s K4o J7s Q4s T9o Q7o K3o J8o Q3s 98s J6s Q6o T7s 22 K2o Q5o Q2s J5s T8o J7o Q4o J4s T6s 97s Q3o J3s T7o 87s 98o J6o 96s J2s Q2o T5s J5o T4s 86s 97o J4o T3s T6o 76s 95s 87o J3o 85s J2o T2s 96o T5o 75s 93s 94s 86o T4o 65s 95o 92s 84s T3o 76o 74s T2o 85o 64s 54s 83s 94o 75o 82s 93o 73s 53s 65o 84o 63s 92o 43s 54o 74o 72s 62s 64o 83o 52s 42s 82o 73o 53o 32s 63o 43o 72o 62o 52o 42o 32o'.split(' ');
@@ -652,10 +737,10 @@ function newGame() {
   const cfg = { stack: S.stack, sb, bb };
   const players = [{ name: 'You', tag: 'You', human: true, style: { tight: .55, aggr: .55, bluff: .08, vpip: .25, pfr: .18 } }];
   for (const b of lineupBots()) players.push({ ...b, style: b });
-  players.forEach((p, i) => Object.assign(p, { id: i, st: { hands: 0, vpip: 0, pfr: 0, agg: 0, calls: 0 }, stack: cfg.stack, buyins: cfg.stack, out: false, hole: [], bet: 0, total: 0, folded: false, allIn: false, inHand: false, action: '', winner: false, handLabel: '' }));
+  players.forEach((p, i) => Object.assign(p, { id: i, st: { hands: 0, vpip: 0, pfr: 0, agg: 0, calls: 0, faced: 0, ftb: 0 }, stack: cfg.stack, buyins: cfg.stack, out: false, hole: [], bet: 0, total: 0, folded: false, allIn: false, inHand: false, action: '', winner: false, handLabel: '' }));
   G = { cfg, players, button: (Math.random() * players.length) | 0, board: [], deck: [], handNo: 0, street: '', currentBet: 0, minRaise: bb,
     turn: -1, phase: 'hand', reveal: false, highlight: null, banner: '', humanResolve: null, eqCache: {}, revealEq: null,
-    stats: { won: 0, biggest: 0 } };
+    stats: { won: 0, biggest: 0 }, recNet: 0, recHand: false, handWon: 0 };
   logEl.innerHTML = '';
   buildSeats();
   renderAll();
@@ -672,6 +757,7 @@ async function runLoop(gen) {
       await playHand(gen);
       chk(gen);
       const me = G.players[0];
+      recordHand(me);
       if (S.autoDeal || S.autoplay || me.out) { G.phase = 'pause'; renderAll(); await waitFor(gen, SPEED[S.speed].pause); }
       else { G.phase = 'wait'; renderAll(); await waitFor(gen); }
       chk(gen);
@@ -700,6 +786,14 @@ async function prepareHand(gen) {
   }
   return true;
 }
+// Chips won or lost since the last hand: a buy-in adds to stack and buyins alike, so it doesn't count.
+function recordHand(me) {
+  const now = me.stack - me.buyins, delta = now - G.recNet;
+  G.recNet = now;
+  if (!G.recHand || S.autoplay) return;
+  REC.hands++; REC.net += delta; REC.bb += delta / G.cfg.bb; if (G.handWon) REC.won++;
+  saveRec();
+}
 function rebuyMe() { const me = G.players[0]; me.out = false; me.stack += G.cfg.stack; me.buyins += G.cfg.stack; log(`You buy in for ${fmt(G.cfg.stack)}`, 'note'); }
 
 const nextIn = (i, pred) => { const n = G.players.length; for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (pred(G.players[j])) return j; } return -1; };
@@ -716,6 +810,7 @@ async function playHand(gen) {
   const P = G.players, { sb, bb } = G.cfg;
   for (const p of P) Object.assign(p, { hole: [], bet: 0, deadBet: 0, total: 0, folded: false, allIn: false, inHand: isLive(p), action: '', winner: false, handLabel: '', vp: false, pr: false });
   for (const p of P) if (p.inHand) p.st.hands++;
+  G.recHand = P[0].inHand && !S.autoplay; G.handWon = 0;
   G.handNo++; G.board = []; G.deck = shuffled(); G.street = 'preflop'; G.phase = 'hand';
   G.reveal = false; G.highlight = null; G.banner = ''; G.eqCache = {}; G.revealEq = null;
   G.button = nextIn(G.button, p => p.inHand);
@@ -781,6 +876,7 @@ async function bettingRound(start, gen) {
   const P = G.players, n = P.length;
   let pending = [];
   for (const p of P) { p.acted = false; p.facedAt = 0; }
+  G.lastAggr = -1;
   for (let k = 0; k < n; k++) { const j = (start + k) % n; if (canAct(P[j])) pending.push(j); }
   while (pending.length) {
     if (notFolded().length < 2) return;
@@ -814,8 +910,12 @@ function legal(p) {
 }
 
 function applyAction(i, a) {
-  const raised = doAction(i, a), p = G.players[i];
+  const p = G.players[i], facing = G.street !== 'preflop' && G.currentBet > p.bet;
+  const raised = doAction(i, a);
   p.acted = true; p.facedAt = G.currentBet;
+  if (raised) G.lastAggr = i;
+  // fold to a bet after the flop: how often this player gives up when someone bets into them
+  if (facing) { p.st.faced++; if (p.folded) p.st.ftb++; }
   return raised;
 }
 // reads: VPIP = put money in voluntarily before the flop (blinds don't count), PFR = raised before the flop,
@@ -824,7 +924,8 @@ function markVpip(p) { if (!p.vp) { p.vp = true; p.st.vpip++; } }
 function readsLine(p) {
   const t = p.st; if (t.hands < 5) return `reading… ${t.hands} ${t.hands === 1 ? 'hand' : 'hands'}`;
   const pc = (a, b) => Math.round(100 * a / b) + '%', post = t.agg + t.calls;
-  return `VPIP ${pc(t.vpip, t.hands)} · PFR ${pc(t.pfr, t.hands)} · AGG ${post ? pc(t.agg, post) : '–'}`;
+  return [`VPIP ${pc(t.vpip, t.hands)}`, `PFR ${pc(t.pfr, t.hands)}`, `AGG ${post ? pc(t.agg, post) : '–'}`, `FTB ${t.faced ? pc(t.ftb, t.faced) : '–'}`]
+    .map(x => `<span>${x}</span>`).join(' · ');
 }
 function doAction(i, a) {
   const p = G.players[i], toCall = G.currentBet - p.bet;
@@ -862,9 +963,71 @@ async function botTurn(p, gen) {
   return botDecide(p);
 }
 
+/* hand reading
+   A bet says something about the hand behind it, and the bigger the bet, the stronger the hands it usually
+   comes from. On Normal and Hard a bot facing a bet models the bettor's range as the top share of every hand
+   they could hold on this board (ranked by current strength) plus some bluffs drawn from any hand, and
+   works out its equity against that instead of against a random hand. Bigger bets narrow the strong part.
+   On Hard the width and the share of bluffs come from what the bettor has actually done this game, and the
+   bots also bluff more into players who fold a lot and bet thinner for value into players who don't. */
+const PRIOR = { vpip: .25, pfr: .18, agg: .45, ftb: .45 };
+// a player's observed rate, pulled toward the prior until there are enough hands to trust it
+function readOf(p, key) {
+  const t = p.st, k = 12;
+  const [num, den] = key === 'vpip' ? [t.vpip, t.hands] : key === 'pfr' ? [t.pfr, t.hands]
+    : key === 'agg' ? [t.agg, t.agg + t.calls] : [t.ftb, t.faced];
+  return (num + PRIOR[key] * k) / (den + k);
+}
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+// f = the bet as a share of the pot it went into
+function betRange(bettor, hole, f, hard) {
+  const board = G.board, bl = board.length, used = new Uint8Array(52), cards = [];
+  for (const c of hole) used[c] = 1; for (const c of board) used[c] = 1;
+  for (let c = 0; c < 52; c++) if (!used[c]) cards.push(c);
+  const t = new Int32Array(7); for (let i = 0; i < bl; i++) t[i] = board[i];
+  const all = [];
+  for (let i = 0; i < cards.length; i++) for (let j = i + 1; j < cards.length; j++) {
+    t[bl] = cards[i]; t[bl + 1] = cards[j];
+    all.push({ a: cards[i], b: cards[j], s: evaluate(t, bl + 2) });
+  }
+  all.sort((x, y) => y.s - x.s);
+  const loose = hard ? clamp(readOf(bettor, 'vpip') / PRIOR.vpip, .7, 1.6) : 1;
+  const width = clamp(.55 / (1 + 1.2 * f) * loose, .08, .6);
+  const bluff = hard ? clamp(.04 + .45 * (readOf(bettor, 'agg') - .3), .03, .4) : .12;
+  return { top: all.slice(0, Math.max(1, Math.round(width * all.length))), all, bluff };
+}
+// Equity against one opponent drawn from range R and nOther more at random (Monte Carlo).
+function rangeEquity(hole, board, R, nOther, iters) {
+  const used = new Uint8Array(52); for (const c of hole) used[c] = 1; for (const c of board) used[c] = 1;
+  const bl = board.length, need = 5 - bl, draw = need + 2 * nOther;
+  const full = new Int32Array(5); for (let i = 0; i < bl; i++) full[i] = board[i];
+  let share = 0;
+  for (let it = 0; it < iters; it++) {
+    const pool = Math.random() < R.bluff ? R.all : R.top, v = pool[(Math.random() * pool.length) | 0];
+    used[v.a] = used[v.b] = 1;
+    let n = 0; for (let c = 0; c < 52; c++) if (!used[c]) _deck[n++] = c;
+    used[v.a] = used[v.b] = 0;
+    for (let i = 0; i < draw; i++) { const j = i + ((Math.random() * (n - i)) | 0); const x = _deck[i]; _deck[i] = _deck[j]; _deck[j] = x; }
+    for (let i = 0; i < need; i++) full[bl + i] = _deck[i];
+    for (let k = 0; k < 5; k++) _h[k] = full[k];
+    _h[5] = hole[0]; _h[6] = hole[1];
+    const me = evaluate(_h, 7);
+    _h[5] = v.a; _h[6] = v.b;
+    let s = evaluate(_h, 7), ties = 0, lose = s > me; if (s === me) ties++;
+    for (let o = 0; o < nOther && !lose; o++) {
+      _h[5] = _deck[need + 2 * o]; _h[6] = _deck[need + 2 * o + 1];
+      s = evaluate(_h, 7);
+      if (s > me) lose = true; else if (s === me) ties++;
+    }
+    if (!lose) share += 1 / (ties + 1);
+  }
+  return share / iters;
+}
+
 function botDecide(p) {
   const L = legal(p), st = p.style, opp = Math.max(1, notFolded().length - 1), d = DIFF[S.difficulty] || DIFF.normal;
   const r = Math.random(), pre = G.board.length === 0, stackAll = p.stack + p.bet, bb = G.cfg.bb;
+  const hard = S.difficulty === 'hard', reads = S.difficulty !== 'easy';
   const sizeTo = frac => {
     let to = G.currentBet + (L.pot + L.toCallFull) * frac;
     to = Math.round(to / G.cfg.sb) * G.cfg.sb;
@@ -887,7 +1050,10 @@ function botDecide(p) {
     const pp = prePct(p.hole) + (Math.random() - .5) * d.noise * .5;
     const dealt = G.players.filter(q => q.inHand).length;
     const widen = Math.min(2.6, Math.pow(6 / Math.max(2, dealt), .85));
-    const face = G.currentBet <= bb ? 1 : G.currentBet <= bb * 4.5 ? .45 : G.currentBet <= bb * 12 ? .22 : .1;
+    let face = G.currentBet <= bb ? 1 : G.currentBet <= bb * 4.5 ? .45 : G.currentBet <= bb * 12 ? .22 : .1;
+    // on Hard a raise from someone who raises a lot is given less respect, and one from a tight player more
+    const raiser = G.lastAggr >= 0 ? G.players[G.lastAggr] : null;
+    if (hard && face < 1 && raiser && raiser !== p) face = Math.min(1, face * Math.pow(clamp(readOf(raiser, 'pfr') / PRIOR.pfr, .6, 2.5), .7));
     const stick = face < 1 ? 1 + (1 - st.tight) * .9 : 1;
     const cost = L.toCallFull / stackAll;
     const playR = Math.min(1, st.vpip * widen * face * stick / (1 + cost * 2));
@@ -903,10 +1069,30 @@ function botDecide(p) {
   // strength for the bet / raise thresholds: chance of beating one random hand on this board
   const h = mcEquity(p.hole, G.board, 1, d.iters) + (Math.random() - .5) * d.noise;
   const potOdds = L.toCallFull / (L.pot + L.toCallFull);
+  // On Hard: bluff more into players who fold to bets a lot, and bet thinner for value into ones who don't
+  let bluffK = 1, valueK = 0;
+  if (hard) {
+    const others = notFolded().filter(q => q !== p);
+    const ftb = others.reduce((s, q) => s + readOf(q, 'ftb'), 0) / others.length;
+    bluffK = clamp(ftb / PRIOR.ftb, .3, 2.2); valueK = (PRIOR.ftb - ftb) * .25;
+  }
   if (L.toCallFull === 0) {
-    if (L.canRaise && h > 0.72 - st.aggr * 0.1 && r < .5 + st.aggr * .5) return sizeTo(.45 + .4 * Math.random());
-    if (L.canRaise && r < st.bluff * (opp <= 1 ? 1.6 : 0.7)) return sizeTo(.5);
+    if (L.canRaise && h > 0.72 - st.aggr * 0.1 - valueK && r < .5 + st.aggr * .5) return sizeTo(.45 + .4 * Math.random());
+    if (L.canRaise && r < st.bluff * (opp <= 1 ? 1.6 : 0.7) * bluffK) return sizeTo(.5);
     return check;
+  }
+  // Facing a bet: weigh the equity against the bettor's likely range. Loose players give a bet less credit,
+  // so a calling station still calls too much and a rock still folds a lot.
+  const bettor = G.lastAggr >= 0 ? G.players[G.lastAggr] : null;
+  if (reads && bettor && bettor !== p) {
+    const f = L.toCallFull / Math.max(1, L.pot - L.toCallFull);
+    const eqR = rangeEquity(p.hole, G.board, betRange(bettor, p.hole, f, hard), opp - 1, d.iters);
+    const use = eq + (eqR - eq) * (.3 + .7 * st.tight);
+    const need = potOdds * (0.95 + st.tight * 0.1);
+    if (L.canRaise && use > Math.max(.5, need * 1.9) - st.aggr * .06 && r < .3 + st.aggr * .6) return sizeTo(.6 + .4 * Math.random());
+    if (use >= need || (st.tight < .3 && use >= need * .75)) return call;
+    if (L.canRaise && r < st.bluff * .35 * bluffK && L.toCallFull < stackAll * .2) return sizeTo(.75);
+    return fold;
   }
   const need = potOdds * (0.9 + st.tight * 0.35);
   if (L.canRaise && h > 0.83 - st.aggr * 0.08 && r < .3 + st.aggr * .6) return sizeTo(.6 + .4 * Math.random());
@@ -932,7 +1118,7 @@ function settle() {
     const w = alive[0]; w.stack += total; w.winner = true; w.action = `Wins ${fmt(total)}`;
     log(`${vb(w, 'wins', 'win')} ${fmt(total)} uncontested`, 'win');
     G.banner = `<b>${w.name}</b> ${w.human ? 'win' : 'wins'} ${fmt(total)}<span class="sub">Everyone else folded</span>`;
-    if (w.human) { G.stats.won++; G.stats.biggest = Math.max(G.stats.biggest, total); }
+    if (w.human) { G.stats.won++; G.stats.biggest = Math.max(G.stats.biggest, total); G.handWon = total; }
     for (const p of P) p.total = 0;
     return;
   }
@@ -970,7 +1156,7 @@ function settle() {
   });
   for (const [w, amt] of won) {
     w.action = `Wins ${fmt(amt)}`;
-    if (w.human) { G.stats.won++; G.stats.biggest = Math.max(G.stats.biggest, amt); }
+    if (w.human) { G.stats.won++; G.stats.biggest = Math.max(G.stats.biggest, amt); G.handWon = amt; }
   }
   G.highlight = highlight;
   const mainWinner = [...won.keys()][0];
@@ -1111,12 +1297,28 @@ function renderControls() {
     if (G.board.length >= 3) { const sc = evaluate([...me.hole, ...G.board], 2 + G.board.length); ih.textContent = handName(sc); }
     else ih.textContent = holeName(me.hole);
     if (me.folded) metaParts.push('You folded this hand');
-    else if (S.showOdds && G.street !== 'showdown') {
+    let myEq = null;
+    if (!me.folded && S.showOdds && G.street !== 'showdown') {
       const opp = notFolded().length - 1;
       if (opp > 0) {
         const k = `${G.handNo}|${G.board.length}|${opp}`;
         if (G.eqCache[k] == null) G.eqCache[k] = mcEquity(me.hole, G.board, opp, 2500);
-        metaParts.push(`Equity <b>${pct(G.eqCache[k], 1)}</b> against ${opp} random ${opp === 1 ? 'hand' : 'hands'}`);
+        myEq = G.eqCache[k];
+        metaParts.push(`Equity <b>${pct(myEq, 1)}</b> against ${opp} random ${opp === 1 ? 'hand' : 'hands'}`);
+      }
+    }
+    // Pot odds: the call against what it can win. A short all-in call can only win from each player
+    // as much as it matches, so the chips above that are left out of the pot it plays for.
+    if (myTurn) {
+      const L = legal(me);
+      if (L.toCallFull > 0) {
+        const myTo = me.total + L.toCall;
+        const win = G.players.reduce((s, q) => s + (q === me ? q.total : Math.min(q.total, myTo)), 0);
+        const need = L.toCall / (win + L.toCall), ratio = win / L.toCall;
+        const odds = (ratio >= 10 ? Math.round(ratio) : Math.round(ratio * 10) / 10).toString();
+        let line = `Call <b>${fmt(L.toCall)}</b>${L.toCall < L.toCallFull ? ' all-in' : ''} to win <b>${fmt(win)}</b> (${odds} to 1) · needs <b>${pct(need, 1)}</b>`;
+        if (myEq != null) line += myEq >= need ? `, <span class="po-ok">you have enough</span>` : `, <span class="po-short">you are short</span>`;
+        metaParts.push(line);
       }
     }
     if (!me.folded && G.street !== 'showdown') {
@@ -1125,10 +1327,6 @@ function renderControls() {
         const eff = Math.min(me.stack, Math.max(...others.map(p => p.stack))), pot = potTotal();
         metaParts.push(`Effective stack <b>${fmt(eff)}</b> (${(eff / G.cfg.bb).toFixed(1)}bb) · SPR <b>${pot ? (eff / pot).toFixed(2) : '-'}</b>`);
       }
-    }
-    if (myTurn) {
-      const L = legal(me);
-      if (L.toCallFull > 0) metaParts.push(`To call <b>${fmt(L.toCall)}</b> · a call needs <b>${pct(L.toCall / (L.pot + L.toCall), 1)}</b> equity`);
     }
   } else {
     ih.textContent = me.out ? 'Watching the table' : 'Waiting for the deal';
@@ -1198,6 +1396,11 @@ function renderSide() {
   const net = me.stack - me.buyins + (G.street !== 'showdown' ? me.total : 0);
   const netEl = $('#st-net'); netEl.textContent = (net > 0 ? '+' : '') + fmt(net); netEl.className = 'v ' + (net > 0 ? 'pos' : net < 0 ? 'neg' : '');
   $('#st-big').textContent = fmt(G.stats.biggest);
+  $('#rec-hands').textContent = fmt(REC.hands);
+  $('#rec-won').textContent = fmt(REC.won);
+  const rn = $('#rec-net'); rn.textContent = (REC.net > 0 ? '+' : '') + fmt(REC.net); rn.className = 'v ' + (REC.net > 0 ? 'pos' : REC.net < 0 ? 'neg' : '');
+  const rate = REC.hands ? REC.bb / REC.hands * 100 : 0, rr = $('#rec-rate');
+  rr.textContent = REC.hands ? `${rate > 0 ? '+' : ''}${rate.toFixed(1)} bb` : '–'; rr.className = 'v ' + (rate > 0 ? 'pos' : rate < 0 ? 'neg' : '');
   const rows = [...G.players].sort((a, b) => (b.stack + b.total) - (a.stack + a.total)).map(p => {
     const n = p.stack + (G.street !== 'showdown' ? p.total : 0) - p.buyins;
     return `<tr><td>${p.name}<span class="style">${p.human ? (S.autoplay ? 'Autoplay' : 'Human') : p.tag}</span><span class="reads" title="${p.st.hands} hands played">${readsLine(p)}</span></td><td>${fmt(p.stack)}</td><td class="${n > 0 ? 'pos' : n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${fmt(n)}</td></tr>`;
@@ -1263,6 +1466,7 @@ q.show.addEventListener('change', () => { S.showAll = q.show.checked; saveS(); r
 q.deal.addEventListener('change', () => { S.autoDeal = q.deal.checked; saveS(); if (S.autoDeal && G.phase === 'wait' && waitResolve) waitResolve(); });
 q.auto.addEventListener('change', () => {
   S.autoplay = q.auto.checked; saveS();
+  if (S.autoplay) G.recHand = false;
   if (S.autoplay && G.turn === 0 && G.humanResolve) G.humanResolve(botDecide(G.players[0]));
   if (S.autoplay && G.phase === 'wait' && waitResolve) waitResolve();
   renderAll();
@@ -1287,8 +1491,27 @@ function lineupBots() {
   const picked = Array.isArray(S.lineup) ? BOTS.filter(b => S.lineup.includes(b.name)) : [];
   return picked.length ? picked : BOTS.slice(0, Math.max(1, Math.min(BOTS.length, S.opponents || BOTS.length)));
 }
+// reset the all-time record: the first click arms the button, a second within a few seconds clears it
+let recArm = null;
+$('#rec-reset').addEventListener('click', e => {
+  const btn = e.currentTarget;
+  if (!recArm) {
+    btn.textContent = 'Click again to reset'; btn.classList.add('armed');
+    recArm = setTimeout(() => { recArm = null; btn.textContent = 'Reset'; btn.classList.remove('armed'); }, 4000);
+    return;
+  }
+  clearTimeout(recArm); recArm = null; btn.textContent = 'Reset'; btn.classList.remove('armed');
+  Object.assign(REC, REC0); saveRec(); renderAll();
+});
+const SKILL_HINT = {
+  easy: 'Misjudge their hands more often and ignore bet size.',
+  normal: 'Read bet size: a bigger bet means a stronger hand.',
+  hard: 'Judge hands best and adapt to how each player plays.',
+};
+function skillHint() { $('#set-diff-hint').textContent = SKILL_HINT[$('#set-diff').value] || ''; }
+$('#set-diff').addEventListener('change', skillHint);
 $('#set-lineup').insertAdjacentHTML('beforeend', BOTS.map(b =>
-  `<label><input type="checkbox" value="${b.name}"><span>${b.name}</span><span class="tg">${b.tag}</span></label>`).join(''));
+  `<label><input type="checkbox" value="${b.name}"><span class="nm"><span>${b.name}</span><small>${b.about}</small></span><span class="tg">${b.tag}</span></label>`).join(''));
 function updateLineupCount() {
   const n = $('#set-lineup').querySelectorAll('input:checked').length;
   $('#set-opp-n').textContent = n === 1 ? '· 1 (heads-up)' : `· ${n}`;
@@ -1303,7 +1526,7 @@ function openSettings() {
   $('#set-lineup').querySelectorAll('input').forEach(c => { c.checked = chosen.includes(c.value); });
   updateLineupCount();
   $('#set-stack').value = S.stack; $('#set-blinds').value = S.blinds;
-  $('#set-diff').value = S.difficulty; $('#set-rebuy').checked = S.botRebuy;
+  $('#set-diff').value = S.difficulty; skillHint(); $('#set-rebuy').checked = S.botRebuy;
   $('#settings').hidden = false; $('#set-go').focus();
 }
 $('#open-settings').addEventListener('click', openSettings);
@@ -1454,6 +1677,151 @@ $('#to-lab').addEventListener('click', () => {
   location.hash = 'odds-lab';
 });
 
+/* ================= Kelly bet sizing ================= */
+// Kelly fraction for a bet that wins b per 1 staked with chance p: f = p - (1 - p) / b.
+// The growth chart plots p·ln(1 + b·f) + (1 - p)·ln(1 - f); the simulation replays the same
+// wins and losses at ½×, 1× and 2× the Kelly size, so the three sizes differ only by the stake.
+const KEL = { seed: 20261125, t: null };
+const KSIZES = [
+  { name: '½ Kelly', mult: .5, col: 'var(--muted)' },
+  { name: 'Kelly', mult: 1, col: 'var(--fg)' },
+  { name: '2× Kelly', mult: 2, col: 'var(--suit-text)' },
+];
+const kGrowth = (f, p, b) => p * Math.log1p(b * f) + (1 - p) * Math.log1p(-f);
+function kRng(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function kNice(x) { const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }
+const kPctTick = (v, step) => (v * 100).toFixed(Math.max(0, -Math.floor(Math.log10(step * 100) + 1e-9))) + '%';
+const kMult = v => '×' + (v >= 100 ? fmt(v) : String(+v.toPrecision(2)));
+function kInputs() {
+  const p = Math.min(99.9, Math.max(0, parseFloat($('#k-p').value) || 0)) / 100;
+  const b = Math.max(.01, parseFloat($('#k-b').value) || 0);
+  return { p, b };
+}
+function renderKelly() {
+  const { p, b } = kInputs();
+  const f = p - (1 - p) / b, edge = p * b - (1 - p);
+  const sizes = f > 0 ? KSIZES.map(s => ({ ...s, f: s.mult * f })).filter(s => s.f < 1) : [];
+  if (f > 0) {
+    const g = kGrowth(f, p, b);
+    let lo = f, hi = 1; // growth falls back through zero somewhere between the Kelly size and all-in
+    for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (kGrowth(m, p, b) > 0) lo = m; else hi = m; }
+    $('#k-out').innerHTML = `<div class="big">${pct(f)}<small>of the bankroll on each bet</small></div>`
+      + `<p>Edge <b>+${pct(edge)}</b> per 1 staked. At this size the bankroll grows about <b>${pct(Math.expm1(g), 2)}</b> per bet on average, so it doubles in roughly <b>${fmt(Math.LN2 / g)}</b> bets. Betting more grows it slower, and above <b>${pct(lo)}</b> of the bankroll per bet it shrinks, even with the edge.</p>`;
+  } else {
+    $('#k-out').innerHTML = `<div class="big">0%<small>don't bet</small></div>`
+      + `<p>No edge: the bet ${edge < 0 ? `loses <b>${pct(-edge)}</b>` : 'returns <b>0%</b>'} per 1 staked on average, so every bet size shrinks the bankroll over time.</p>`;
+  }
+  kCurve(p, b, f, sizes);
+  kPaths(p, b, sizes);
+}
+const kWidth = el => Math.max(300, Math.round(el.getBoundingClientRect().width || 480));
+function kCurve(p, b, f, sizes) {
+  const el = $('#k-curve'), W = kWidth(el), H = 200;
+  el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const L = 48, R = 12, T = 22, B = 26;
+  const xmax = f > 0 ? Math.min(.99, Math.max(f * 2.6, .02)) : .5;
+  const pts = Array.from({ length: 161 }, (_, i) => { const x = xmax * i / 160; return [x, kGrowth(x, p, b)]; });
+  const gTop = Math.max(...pts.map(d => d[1])), gLow = Math.min(...pts.map(d => d[1]));
+  const ymax = gTop > 0 ? gTop * 1.3 : Math.max(1e-4, -gLow * .15);
+  const ymin = gTop > 0 ? Math.max(gLow, -gTop * 2) : gLow;
+  const X = x => L + x / xmax * (W - L - R), Y = y => T + (ymax - y) / (ymax - ymin) * (H - T - B);
+  let s = `<defs><clipPath id="k-clip"><rect x="${L}" y="${T - 4}" width="${W - L - R}" height="${H - T - B + 8}"/></clipPath></defs>`;
+  const ys = kNice((ymax - ymin) / 4);
+  for (let v = Math.ceil(ymin / ys) * ys; v <= ymax + 1e-12; v += ys) {
+    const zero = Math.abs(v) < ys / 2;
+    s += `<line class="${zero ? 'ax' : 'gl'}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tx" x="${L - 6}" y="${Y(v) + 3}" text-anchor="end">${zero ? '0%' : (v > 0 ? '+' : '−') + kPctTick(Math.abs(v), ys)}</text>`;
+  }
+  const xs = kNice(xmax / 5);
+  for (let v = 0; v <= xmax + 1e-12; v += xs) s += `<text class="tx" x="${X(v)}" y="${H - 8}" text-anchor="middle">${kPctTick(v, xs)}</text>`;
+  s += `<polyline clip-path="url(#k-clip)" fill="none" style="stroke:var(--fg)" stroke-width="1.75" stroke-linejoin="round" points="${pts.map(([x, y]) => `${X(x).toFixed(1)},${Y(Math.max(y, ymin - (ymax - ymin))).toFixed(1)}`).join(' ')}"/>`;
+  for (const z of sizes) {
+    if (z.f > xmax) continue;
+    const g = kGrowth(z.f, p, b), x = X(z.f);
+    s += `<line x1="${x}" x2="${x}" y1="${T - 6}" y2="${H - B}" style="stroke:${z.col}" stroke-dasharray="3 3"/>`
+      + `<circle cx="${x}" cy="${Y(Math.max(g, ymin))}" r="3.5" style="fill:${z.col}"/>`
+      + `<text class="tx" x="${x}" y="${T - 10}" text-anchor="middle" style="fill:${z.col}">${z.name}</text>`;
+  }
+  el.innerHTML = s;
+  el.setAttribute('aria-label', f > 0 ? `Growth per bet peaks at ${pct(f)} of the bankroll and falls below zero for larger bets` : 'Growth per bet is negative at every bet size');
+}
+function kPaths(p, b, sizes) {
+  const fig = $('#k-paths-fig');
+  if (!sizes.length) { fig.hidden = true; $('#k-tbl').innerHTML = ''; return; }
+  fig.hidden = false;
+  const full = sizes.find(z => z.mult === 1);
+  const NP = 300, NS = 110, n = sizes.length;
+  const steps = Math.max(40, Math.min(1500, Math.round(Math.log(10) / kGrowth(full.f, p, b))));
+  const rnd = kRng(KEL.seed);
+  const lw = sizes.map(() => new Float64Array(NP)), peak = sizes.map(() => new Float64Array(NP)), halved = sizes.map(() => new Uint8Array(NP));
+  const up = sizes.map(z => Math.log1p(b * z.f)), dn = sizes.map(z => Math.log1p(-z.f));
+  const band = sizes.map(() => []), times = [], tmp = new Float64Array(NP), HALF = Math.log(.5);
+  const record = t => { times.push(t); for (let k = 0; k < n; k++) { tmp.set(lw[k]); tmp.sort(); band[k].push([tmp[Math.floor(NP * .1)], tmp.reduce((a, v) => a + v, 0) / NP, tmp[Math.floor(NP * .9)]]); } };
+  record(0);
+  for (let t = 1, next = 1; t <= steps; t++) {
+    for (let i = 0; i < NP; i++) {
+      const win = rnd() < p;
+      for (let k = 0; k < n; k++) {
+        const v = lw[k][i] + (win ? up[k] : dn[k]);
+        lw[k][i] = v;
+        if (v > peak[k][i]) peak[k][i] = v; else if (v - peak[k][i] < HALF) halved[k][i] = 1;
+      }
+    }
+    if (t === steps || t >= next) { record(t); next = Math.round(steps * times.length / NS); }
+  }
+  // Bankrolls move in fixed steps, so the 10% and 90% marks jump by a whole win or loss from
+  // one bet to the next; a short moving average keeps the band edges from sawing up and down.
+  band.forEach(r => { const raw = r.map(q => q.slice()); r.forEach((q, j) => { for (const c of [0, 2]) { let a = 0, m = 0; for (let d = -3; d <= 3; d++) { const x = raw[j + d]; if (x) { a += x[c]; m++; } } q[c] = j ? a / m : 0; } }); });
+  // chart: log scale, as a multiple of the starting bankroll
+  const svgEl = $('#k-paths'), W = kWidth(svgEl), H = 220;
+  svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const L = 48, R = 12, T = 10, B = 26;
+  let lo = Math.min(0, ...band.map(r => Math.min(...r.map(q => q[0])))), hi = Math.max(0, ...band.map(r => Math.max(...r.map(q => q[2]))));
+  lo = Math.max(lo, Math.log(.01)); if (hi - lo < Math.log(4)) hi = lo + Math.log(4);
+  const pad = (hi - lo) * .05; lo -= pad; hi += pad;
+  const X = t => L + t / steps * (W - L - R), Y = v => T + (hi - Math.max(v, lo)) / (hi - lo) * (H - T - B);
+  let s = '';
+  const decades = (hi - lo) / Math.LN10 > 2.2;
+  const unit = decades ? Math.LN10 : Math.LN2 * Math.max(1, Math.ceil((hi - lo) / Math.LN2 / 6));
+  for (let v = Math.ceil(lo / unit) * unit; v <= hi + 1e-9; v += unit) {
+    const one = Math.abs(v) < 1e-9;
+    s += `<line class="${one ? 'ax' : 'gl'}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tx" x="${L - 6}" y="${Y(v) + 3}" text-anchor="end">${kMult(Math.exp(v))}</text>`;
+  }
+  const xs = kNice(steps / 5);
+  for (let t = 0; t <= steps; t += xs) s += `<text class="tx" x="${X(t)}" y="${H - 8}" text-anchor="middle">${fmt(t)}</text>`;
+  band.forEach((r, k) => {
+    const col = sizes[k].col;
+    const top = r.map((q, j) => `${X(times[j]).toFixed(1)},${Y(q[2]).toFixed(1)}`), bot = r.map((q, j) => `${X(times[j]).toFixed(1)},${Y(q[0]).toFixed(1)}`).reverse();
+    s += `<polygon points="${top.concat(bot).join(' ')}" style="fill:${col}" fill-opacity=".11"/>`;
+  });
+  band.forEach((r, k) => {
+    s += `<polyline fill="none" style="stroke:${sizes[k].col}" stroke-width="${sizes[k].mult === 1 ? 2 : 1.6}" stroke-linejoin="round" points="${r.map((q, j) => `${X(times[j]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(' ')}"/>`;
+  });
+  svgEl.innerHTML = s;
+  $('#k-paths-cap').textContent = `${NP} simulated bankrolls over ${fmt(steps)} bets, as a multiple of the start · line: typical growth · band: middle 80%`;
+  $('#k-legend').innerHTML = sizes.map(z => `<span><i class="ksw" style="background:${z.col}"></i>${z.name} (${pct(z.f)})</span>`).join('');
+  const med = lw.map(a => { tmp.set(a); tmp.sort(); return Math.exp(tmp[NP >> 1]); });
+  svgEl.setAttribute('aria-label', `Median bankroll after ${fmt(steps)} bets: ` + sizes.map((z, k) => `${z.name} ${kMult(med[k])}`).join(', '));
+  let t = `<thead><tr><th>Bet size</th><th>Stake</th><th title="Average growth of the bankroll per bet">Growth/bet</th><th title="Median bankroll after ${fmt(steps)} bets, as a multiple of the start">Median</th><th title="Share of the simulated bankrolls that ended below where they started">Below start</th><th title="Share that at some point fell to half of an earlier high">Halved</th></tr></thead><tbody>`;
+  sizes.forEach((z, k) => {
+    const g = Math.expm1(kGrowth(z.f, p, b));
+    const below = lw[k].reduce((a, v) => a + (v < 0), 0) / NP, half = halved[k].reduce((a, v) => a + v, 0) / NP;
+    t += `<tr><td><i class="ksw" style="background:${z.col}"></i>${z.name}</td><td>${pct(z.f)}</td><td>${g >= 0 ? '+' : '−'}${pct(Math.abs(g), 2)}</td><td>${kMult(med[k])}</td><td>${pct(below, 0)}</td><td>${pct(half, 0)}</td></tr>`;
+  });
+  if (sizes.length < KSIZES.length) t += `<tr><td colspan="6" class="z">2× Kelly would stake more than the whole bankroll</td></tr>`;
+  $('#k-tbl').innerHTML = t + '</tbody>';
+}
+function kSchedule() { clearTimeout(KEL.t); KEL.t = setTimeout(renderKelly, 120); }
+let kW = 0;
+window.addEventListener('resize', () => { if ($('#view-lab').hidden) return; const w = kWidth($('#k-curve')); if (w !== kW) { kW = w; kSchedule(); } });
+$('#k-p').addEventListener('input', kSchedule);
+$('#k-b').addEventListener('input', kSchedule);
+$('#k-rerun').addEventListener('click', () => { KEL.seed = (KEL.seed * 1103515245 + 12345) >>> 0; renderKelly(); });
+$('#k-use').addEventListener('click', () => {
+  const R = LAB.results; if (!R || !R.done) return;
+  $('#k-p').value = (R.eq[0] / R.done * 100).toFixed(1);
+  renderKelly();
+});
+
 /* ================= views ================= */
 let labStarted = false;
 function showView(v) {
@@ -1461,7 +1829,7 @@ function showView(v) {
   $('#view-play').hidden = lab; $('#view-lab').hidden = !lab;
   $('#tab-table').setAttribute('aria-current', lab ? 'false' : 'page');
   $('#tab-lab').setAttribute('aria-current', lab ? 'page' : 'false');
-  if (lab) { renderLab(); runLab(); labStarted = true; }
+  if (lab) { renderLab(); runLab(); renderKelly(); labStarted = true; }
   else layout();
 }
 window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
